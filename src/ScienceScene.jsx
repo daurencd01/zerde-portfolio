@@ -228,8 +228,8 @@ export default function ScienceScene({ labels, preferredMode }) {
           const activeModel = models[modeRef.current]
           if (!activeModel) return
           activeModel.group.updateMatrixWorld()
-          const padX = Math.min(62, viewportW * 0.16)
-          const padY = 26
+          const padX = Math.min(48, viewportW * 0.15)
+          const padY = 24
 
           Object.entries(activeModel.anchors).forEach(([partId, localPos]) => {
             const el = pinElsRef.current[partId]
@@ -601,9 +601,11 @@ export default function ScienceScene({ labels, preferredMode }) {
   return (
     <div className="science-layout">
       <div className="science-copy" data-reveal>
-        <span className="section-index" aria-hidden="true">02 / 05</span>
-        <h2 id="science-title">{labels.scienceTitle}</h2>
-        <p className="science-lead">{labels.science}</p>
+        <div className="science-header">
+          <span className="section-index" aria-hidden="true">02 / 05</span>
+          <h2 id="science-title">{labels.scienceTitle}</h2>
+          <p className="science-lead">{labels.science}</p>
+        </div>
 
         <div
           key={`${mode}-${selectedPart}`}
@@ -712,67 +714,71 @@ export default function ScienceScene({ labels, preferredMode }) {
             {lab.dragHint}
           </span>
           <div className="science-buttons">
-            <button
-              type="button"
-              className="science-icon-btn"
-              disabled={status !== 'ready'}
-              aria-label={lab.rotateLeft}
-              onClick={() => sceneCtxRef.current?.rotateBy(-0.42)}
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              className="science-icon-btn"
-              disabled={status !== 'ready'}
-              aria-label={lab.rotateRight}
-              onClick={() => sceneCtxRef.current?.rotateBy(0.42)}
-            >
-              →
-            </button>
-            <button
-              type="button"
-              className="science-icon-btn"
-              disabled={status !== 'ready' || zoomLevel <= MIN_ZOOM + 0.01}
-              aria-label={lab.zoomOut}
-              onClick={() => sceneCtxRef.current?.zoomBy(-ZOOM_STEP)}
-            >
-              −
-            </button>
-            <button
-              type="button"
-              className="science-icon-btn"
-              disabled={status !== 'ready' || zoomLevel >= MAX_ZOOM - 0.01}
-              aria-label={lab.zoomIn}
-              onClick={() => sceneCtxRef.current?.zoomBy(ZOOM_STEP)}
-            >
-              +
-            </button>
-            <button
-              type="button"
-              disabled={status !== 'ready'}
-              onClick={() => sceneCtxRef.current?.resetCamera()}
-            >
-              {lab.resetView}
-            </button>
-            <button
-              type="button"
-              disabled={status !== 'ready'}
-              aria-pressed={showLabels}
-              onClick={() => setShowLabels(value => !value)}
-            >
-              {showLabels ? lab.labelsOn : lab.labelsOff}
-            </button>
-            {!reducedMotion && (
+            <div className="science-icon-group">
+              <button
+                type="button"
+                className="science-icon-btn"
+                disabled={status !== 'ready'}
+                aria-label={lab.rotateLeft}
+                onClick={() => sceneCtxRef.current?.rotateBy(-0.42)}
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                className="science-icon-btn"
+                disabled={status !== 'ready'}
+                aria-label={lab.rotateRight}
+                onClick={() => sceneCtxRef.current?.rotateBy(0.42)}
+              >
+                →
+              </button>
+              <button
+                type="button"
+                className="science-icon-btn"
+                disabled={status !== 'ready' || zoomLevel <= MIN_ZOOM + 0.01}
+                aria-label={lab.zoomOut}
+                onClick={() => sceneCtxRef.current?.zoomBy(-ZOOM_STEP)}
+              >
+                −
+              </button>
+              <button
+                type="button"
+                className="science-icon-btn"
+                disabled={status !== 'ready' || zoomLevel >= MAX_ZOOM - 0.01}
+                aria-label={lab.zoomIn}
+                onClick={() => sceneCtxRef.current?.zoomBy(ZOOM_STEP)}
+              >
+                +
+              </button>
+            </div>
+            <div className="science-action-group">
               <button
                 type="button"
                 disabled={status !== 'ready'}
-                aria-pressed={playing}
-                onClick={() => setPlaying(value => !value)}
+                onClick={() => sceneCtxRef.current?.resetCamera()}
               >
-                {playing ? lab.pause : lab.play}
+                {lab.resetView}
               </button>
-            )}
+              <button
+                type="button"
+                disabled={status !== 'ready'}
+                aria-pressed={showLabels}
+                onClick={() => setShowLabels(value => !value)}
+              >
+                {showLabels ? lab.labelsOn : lab.labelsOff}
+              </button>
+              {!reducedMotion && (
+                <button
+                  type="button"
+                  disabled={status !== 'ready'}
+                  aria-pressed={playing}
+                  onClick={() => setPlaying(value => !value)}
+                >
+                  {playing ? lab.pause : lab.play}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

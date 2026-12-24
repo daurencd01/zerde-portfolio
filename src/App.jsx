@@ -266,10 +266,11 @@ function App() {
             className={`site-nav ${menuOpen ? 'is-open' : ''}`}
             aria-label={language === 'ru' ? 'Главная навигация' : 'Негізгі навигация'}
           >
-            {Object.entries(t.nav).map(([id, label]) => (
+            {Object.entries(t.nav).map(([id, label], idx) => (
               <a
                 key={id}
                 href={`#${id}`}
+                style={{ '--nav-i': idx }}
                 className={activeSection === id ? 'is-active' : ''}
                 onClick={() => setMenuOpen(false)}
               >
@@ -319,6 +320,11 @@ function App() {
         </div>
         <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       </header>
+      <div
+        className={`nav-scrim ${menuOpen ? 'is-open' : ''}`}
+        aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
+      />
 
       <main id="main">
         <section id="home" className="hero-band">
@@ -330,8 +336,10 @@ function App() {
                 <span>{t.heroBadge}</span>
               </div>
 
-              <h1 id="hero-title" className="hero-enter" style={{ '--stagger': 1 }}>{t.name}</h1>
-              <p className="hero-role hero-enter" style={{ '--stagger': 2 }}>{t.role}</p>
+              <div className="hero-title-group">
+                <h1 id="hero-title" className="hero-enter" style={{ '--stagger': 1 }}>{t.name}</h1>
+                <p className="hero-role hero-enter" style={{ '--stagger': 2 }}>{t.role}</p>
+              </div>
               <p className="hero-approach hero-enter" style={{ '--stagger': 3 }}>{t.approach}</p>
 
               <div className="hero-actions hero-enter" style={{ '--stagger': 4 }}>

@@ -50,6 +50,16 @@ body {
 button,
 a {
   font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.science-icon-group,
+.science-action-group {
+  display: contents;
+}
+
+.nav-scrim {
+  display: none;
 }
 
 button {
@@ -1636,21 +1646,27 @@ svg {
   }
   .contact-tile {
     min-height: auto;
-    flex-direction: row;
     justify-content: flex-start;
     text-align: left;
-    gap: 1rem;
-    padding: 0.95rem 1.1rem;
+    padding: 0.9rem 1.05rem;
     display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
     grid-template-rows: auto auto;
-    column-gap: 0.95rem;
-    row-gap: 0.15rem;
+    column-gap: 0.9rem;
+    row-gap: 0.12rem;
+    align-items: center;
   }
   .contact-icon-badge {
     grid-row: 1 / -1;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
+  }
+  .contact-icon-badge svg {
+    width: 44px;
+    height: 44px;
+  }
+  .contact-tile:active {
+    transform: scale(0.98);
   }
 }
 
@@ -1843,10 +1859,31 @@ svg {
   }
   .science-layout {
     grid-template-columns: 1fr;
-    gap: 2.2rem;
+    gap: 1.45rem;
   }
   .science-copy {
+    display: contents;
+  }
+  .science-header {
+    order: 1;
     max-width: 68ch;
+  }
+  .science-header .science-lead {
+    margin-bottom: 0;
+  }
+  .science-viewer {
+    order: 2;
+  }
+  .specimen-info-card {
+    order: 3;
+  }
+  .specimen-chip-list {
+    order: 4;
+    margin-top: 0;
+  }
+  .science-badge {
+    order: 5;
+    margin-top: 0.15rem;
   }
 }
 
@@ -1854,8 +1891,27 @@ svg {
   .page-width {
     width: min(100% - 2.4rem, 1380px);
   }
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .nav-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(17, 34, 28, 0.34);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 260ms var(--ease-out), visibility 260ms var(--ease-out);
+  }
+  .nav-scrim.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
   .site-nav {
-    display: none;
+    display: flex;
     position: absolute;
     top: 100%;
     left: 0;
@@ -1863,23 +1919,50 @@ svg {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0.75rem 1.2rem 1.2rem;
+    padding: 0.65rem 1.25rem 1.25rem;
     background: var(--surface);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 18px 34px rgba(17, 34, 28, 0.1);
+    box-shadow: 0 22px 44px rgba(17, 34, 28, 0.14);
     max-height: calc(100dvh - 76px);
     overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -10px, 0) scale(0.985);
+    transform-origin: top center;
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 280ms var(--ease-out),
+      visibility 260ms var(--ease-out);
   }
   .site-nav.is-open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
   }
   .site-nav a {
     display: flex;
     align-items: center;
-    min-height: 48px;
-    padding: 0.5rem 0.25rem;
+    min-height: 50px;
+    padding: 0.5rem 0.35rem;
     font-size: 1rem;
-    border-bottom: 1px solid #ecf1ed;
+    font-weight: 650;
+    border-bottom: 1px solid #edf2ee;
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 260ms var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+    transition-delay: calc(var(--nav-i, 0) * 32ms);
+  }
+  .site-nav.is-open a {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .site-nav a:last-child {
+    border-bottom: 0;
   }
   .site-nav a::after {
     display: none;
@@ -1890,8 +1973,8 @@ svg {
   .hero {
     grid-template-columns: 1fr;
     min-height: auto;
-    gap: 2.4rem;
-    padding-block: 2rem 3.2rem;
+    gap: 2.2rem;
+    padding-block: 1.8rem 3rem;
   }
   .hero-metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1935,112 +2018,348 @@ svg {
   .certificate-layout,
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 2.2rem;
+    gap: 2rem;
   }
 }
 
 @media (max-width: 650px) {
   html {
-    scroll-padding-top: 74px;
+    scroll-padding-top: 72px;
   }
   .page-width {
-    width: min(100% - 2rem, 1380px);
+    width: min(100% - 1.75rem, 1380px);
   }
   .header-inner {
-    min-height: 66px;
+    min-height: 64px;
     gap: 0.5rem;
   }
   .brand {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
+    gap: 0.4rem;
   }
   .brand svg {
     width: 24px;
     height: 24px;
   }
   .language-switch button {
-    min-width: 40px;
+    min-width: 42px;
     min-height: 36px;
     padding: 0 0.55rem;
+    font-size: 0.78rem;
   }
+
+  /* Compact above-the-fold Hero: name & role beside portrait, CTAs right below */
   .hero {
-    padding-block: 1.4rem 2.8rem;
-    gap: 1.8rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 118px;
+    column-gap: 0.9rem;
+    row-gap: 0.95rem;
+    align-items: center;
+    padding-block: 1.15rem 2.3rem;
+  }
+  .hero-copy,
+  .hero-stage {
+    display: contents;
+  }
+  .hero-badge {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+    margin-bottom: 0;
+    font-size: 0.75rem;
+    padding: 0.36rem 0.78rem;
+  }
+  .hero-title-group {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
   }
   .hero h1 {
-    font-size: clamp(2.65rem, 11vw, 3.6rem);
+    font-size: clamp(2.15rem, 8.8vw, 2.85rem);
+    line-height: 1.03;
+    margin: 0 0 0.45rem;
   }
-  .hero-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-  }
-  .button {
-    padding: 0 1rem;
-    font-size: 0.86rem;
-    gap: 0.45rem;
-    min-height: 48px;
-  }
-  .hero-metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 1.6rem;
-  }
-  .metric-tile:last-child {
-    grid-column: 1 / -1;
-  }
-  .hero-stage {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+  .hero-role {
+    font-size: 0.96rem;
+    line-height: 1.32;
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
   }
   .hero-portrait-card {
-    height: 320px;
+    grid-column: 2;
+    grid-row: 2;
+    height: 150px;
+    border-radius: 16px;
+  }
+  .portrait-tag {
+    display: none;
+  }
+  .hero-approach {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .hero-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .button {
+    padding: 0 0.95rem;
+    font-size: 0.85rem;
+    gap: 0.4rem;
+    min-height: 48px;
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  .hero-metrics {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .metric-tile {
+    padding: 0.68rem 0.62rem;
+    border-radius: 12px;
+    gap: 0.18rem;
+  }
+  .metric-tile span {
+    font-size: 0.65rem;
+  }
+  .metric-tile strong {
+    font-size: 0.78rem;
+    line-height: 1.24;
   }
   .hero-specimen {
+    grid-column: 1 / -1;
+    grid-row: 6;
     margin-left: 0;
-    height: 260px;
+    height: 232px;
+    padding: 0.6rem;
+    margin-top: 0.35rem;
   }
+  .specimen-pin {
+    font-size: 0.64rem;
+    padding: 0.2rem 0.48rem;
+  }
+  .specimen-pin-nucleus {
+    top: 1.05rem;
+    left: 0.95rem;
+  }
+  .specimen-pin-chloro {
+    top: 1.05rem;
+    right: 0.95rem;
+  }
+  .specimen-pin-water {
+    bottom: 3.35rem;
+    right: 0.95rem;
+  }
+
+  /* Smooth lighter orbs on mobile GPUs */
+  .ambient-orb-hero-1,
+  .ambient-orb-dark-1 {
+    width: 280px;
+    height: 280px;
+  }
+  .ambient-orb-hero-2,
+  .ambient-orb-dark-2 {
+    width: 240px;
+    height: 240px;
+  }
+
+  /* Sections & cards */
   .section {
-    padding-block: 3.4rem;
+    padding-block: 3.1rem;
+  }
+  .section-heading {
+    margin-bottom: 1.7rem;
+    row-gap: 0.65rem;
+  }
+  .section-heading h2,
+  .section h2 {
+    font-size: clamp(2rem, 8.2vw, 2.7rem);
+  }
+  .case-list {
+    gap: 1.25rem;
+  }
+  .case-study {
+    padding: 0.82rem;
+    gap: 0.9rem;
+    border-radius: 16px;
   }
   .case-image {
-    min-height: 240px;
+    min-height: 220px;
+    border-radius: 12px;
   }
   .case-image-number {
-    font-size: 2.8rem;
+    font-size: 2.6rem;
+    left: 0.85rem;
+    bottom: 0.55rem;
   }
+  .case-content {
+    padding: 0.45rem 0.35rem 0.35rem;
+  }
+  .case-content h3 {
+    font-size: 1.48rem;
+    margin: 0.55rem 0;
+  }
+  .case-summary {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Mobile 3D Lab: crisp tabs, swipeable chip rail, 2-row 44px thumb toolbar */
   .science-tabs button {
     min-height: 48px;
-    font-size: 0.78rem;
-    padding: 0.45rem 0.35rem;
-    line-height: 1.25;
+    font-size: 0.74rem;
+    padding: 0.42rem 0.3rem;
+    line-height: 1.2;
   }
   .science-frame {
-    height: 300px;
+    height: 286px;
   }
   .lab-pin {
-    font-size: 0.68rem;
-    padding: 0.28rem 0.58rem;
+    font-size: 0.66rem;
+    padding: 0.24rem 0.54rem;
+  }
+  .lab-pin:active,
+  .specimen-chip:active,
+  .science-buttons button:active:not(:disabled) {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  .specimen-chip:active,
+  .science-buttons button:active:not(:disabled) {
+    transform: scale(0.95);
   }
   .science-controls {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.72rem 0.75rem;
+  }
+  .science-drag-hint {
+    justify-content: center;
+    font-size: 0.74rem;
   }
   .science-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .science-icon-group {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .science-action-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
   }
   .science-buttons button {
-    min-height: 42px;
+    min-height: 44px;
+    padding: 0.35rem 0.4rem;
+    font-size: 0.73rem;
+    line-height: 1.18;
+  }
+  .specimen-info-card {
+    padding: 1rem 1.05rem;
+  }
+  .specimen-chip-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+    margin-inline: -0.1rem;
+  }
+  .specimen-chip-list::-webkit-scrollbar {
+    display: none;
+  }
+  .specimen-chip {
+    flex: 0 0 auto;
+    min-height: 38px;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+
+  /* Education / Skills / Languages / Certificate / Lightbox */
+  .education-card {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+  .education-logo {
+    width: 64px;
+    height: 64px;
+  }
+  .education-gpa {
+    background: var(--surface-sage);
+    border-top: 0;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .education-gpa strong {
+    font-size: 1.85rem;
   }
   .skill-row {
-    grid-template-columns: 38px 1fr;
-    gap: 0.65rem 1rem;
-    padding-inline: 0.2rem;
+    grid-template-columns: 34px 1fr;
+    gap: 0.45rem 0.85rem;
+    padding: 1.15rem 0.15rem;
+  }
+  .skill-row:hover {
+    transform: none;
+  }
+  .skill-row h3 {
+    font-size: 1.2rem;
   }
   .skill-row p {
     grid-column: 2;
+    font-size: 0.92rem;
   }
   .language-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .language-tile {
+    padding: 0.85rem 0.7rem;
+  }
+  .language-tile strong {
+    font-size: 0.85rem;
+  }
+  .language-tile span {
+    font-size: 0.74rem;
+  }
+  .certificate-actions a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .lightbox-backdrop {
+    padding: 0.75rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+  .lightbox-header {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.82rem;
+  }
+  .lightbox-close {
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+  }
+  .site-footer {
+    padding-bottom: max(1.4rem, env(safe-area-inset-bottom, 0px));
   }
   .site-footer .page-width {
     flex-direction: column;
@@ -2048,13 +2367,29 @@ svg {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 390px) {
   .brand span {
     font-size: 1.02rem;
   }
-  .hero-actions {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 104px;
+  }
+  .hero-portrait-card {
+    height: 136px;
+  }
+  .language-grid {
     grid-template-columns: 1fr;
   }
+  .science-action-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .science-action-group button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 350px) {
+  .hero-actions,
   .hero-metrics {
     grid-template-columns: 1fr;
   }
